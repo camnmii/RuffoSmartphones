@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Ruffo · Smartphones</title>
+  <style>
+    /* IMPORTAR ROBOTO - TIPOGRAFÍA DE LA MARCA */
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px 12px 40px;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 480px;
+      width: 100%;
+      background: #FFFFFF; /* Blanco Puro */
+      border-radius: 32px 32px 24px 24px;
+      box-shadow: 0 8px 24px rgba(229, 140, 56, 0.12);
+      overflow: hidden;
+      padding: 20px 16px 28px;
+      border: 1px solid #E1E1E1; /* Gris Estratégico */
+    }
+
+    /* HEADER con identidad Ruffo */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo h1 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #E58C38; /* Naranja Ruffo */
+      text-transform: uppercase;
+    }
+
+    .logo h1 span {
+      font-weight: 300;
+      color: #1a1a1a;
+    }
+
+    .logo .badge-smart {
+      background: #E58C38;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 30px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .whatsapp-badge {
+      background: #25D366;
+      padding: 6px 14px 6px 12px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+      text-decoration: none;
+      transition: 0.15s;
+      white-space: nowrap;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .whatsapp-badge:active {
+      transform: scale(0.96);
+    }
+
+    .whatsapp-badge svg {
+      width: 18px;
+      height: 18px;
+      fill: white;
+    }
+
+    /* Banner compra a crédito - con naranja Ruffo */
+    .credito-banner {
+      background: #FFF8F0;
+      border-radius: 60px;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #E58C38;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .credito-banner p {
+      font-size: 15px;
+      font-weight: 700;
+      color: #E58C38;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .credito-banner p small {
+      font-weight: 400;
+      font-size: 13px;
+      color: #8B6B3E;
+      background: #FFFFFF;
+      padding: 2px 12px;
+      border-radius: 40px;
+      border: 1px solid #E1E1E1;
+    }
+
+    .sin-interes {
+      background: #E58C38;
+      border-radius: 40px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Marcas con logos */
+    .marcas {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 6px 2px 18px 2px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      margin-bottom: 4px;
+    }
+
+    .marcas::-webkit-scrollbar {
+      height: 4px;
+      background: #E1E1E1;
+      border-radius: 20px;
+    }
+    .marcas::-webkit-scrollbar-thumb {
+      background: #E58C38;
+      border-radius: 20px;
+    }
+
+    .marca-item {
+      flex: 0 0 90px;
+      scroll-snap-align: start;
+      background: #FFFFFF;
+      border-radius: 40px;
+      padding: 12px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #E1E1E1;
+      box-shadow: 0 2px 6px rgba(229, 140, 56, 0.06);
+      transition: 0.15s;
+      text-decoration: none;
+      color: #1a1a1a;
+      font-weight: 600;
+      font-size: 14px;
+      gap: 4px;
+    }
+
+    .marca-item:active {
+      background: #FFF8F0;
+      border-color: #E58C38;
+      transform: scale(0.96);
+    }
+
+    .marca-item img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #fafafa;
+      padding: 4px;
+    }
+
+    .marca-nombre {
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: -0.2px;
+      color: #222;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* Catálogos */
+    .catalogo-section {
+      margin-top: 16px;
+      border-top: 2px solid #E58C38;
+      padding-top: 20px;
+    }
+
+    .catalogo-titulo {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .catalogo-titulo h3 {
+      font-size: 18px;
+      font-weight: 900;
+      color: #E58C38;
+      font-family: 'Roboto', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .catalogo-titulo span {
+      font-size: 13px;
+      color: #666;
+      background: #E1E1E1;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    .pdf-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pdf-card {
+      background: #F9F9F9;
+      border-radius: 24px;
+      padding: 12px 16px 12px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #E1E1E1;
+      transition: 0.15s;
+      text-decoration: none;
+      color: #1a1a1a;
+    }
+
+    .pdf-card:active {
+      background: #FFF8F0;
+      border-color: #E58C38;
+    }
+
+    .pdf-icon {
+      background: #E58C38;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 12px;
+      flex-shrink: 0;
+      font-family: 'Roboto', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .pdf-info {
+      flex: 1;
+    }
+
+    .pdf-info h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 2px;
+      color: #1a1a1a;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .pdf-info p {
+      font-size: 12px;
+      color: #5e5e5e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 400;
+    }
+
+    .pdf-info p span {
+      background: #E1E1E1;
+      padding: 0px 8px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #444;
+    }
+
+    .flecha-pdf {
+      color: #E58C38;
+      font-size: 22px;
+      margin-left: auto;
+      font-weight: 700;
+    }
+
+    /* Ubicaciones */
+    .ubicaciones {
+      margin-top: 28px;
+      background: #FFF8F0;
+      border-radius: 28px;
+      padding: 18px 16px 16px;
+      border: 1px solid #E1E1E1;
+    }
+
+    .ubicaciones h3 {
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #E58C38;
+      font-family: 'Roboto', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tienda {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border-left: 4px solid #E58C38;
+      box-shadow: 0 2px 8px rgba(229, 140, 56, 0.08);
+    }
+
+    .tienda:last-child {
+      margin-bottom: 0;
+    }
+
+    .tienda-nombre {
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #1a1a1a;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .tienda-nombre small {
+      font-weight: 400;
+      font-size: 12px;
+      background: #E1E1E1;
+      padding: 0 12px;
+      border-radius: 30px;
+      color: #444;
+    }
+
+    .tienda-dir {
+      font-size: 14px;
+      color: #2c2c2c;
+      margin: 4px 0 6px;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .tienda-horario {
+      font-size: 13px;
+      color: #3d3d3d;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      border-top: 1px dashed #E1E1E1;
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+
+    .tienda-horario span {
+      background: #F5F5F5;
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .tienda-tel {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #E58C38;
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .tienda-tel a {
+      color: #E58C38;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .tienda-tel a:active {
+      opacity: 0.7;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: #8f8f8f;
+      border-top: 2px solid #E58C38;
+      padding-top: 18px;
+    }
+
+    .badge-wa {
+      background: #25D366;
+      color: white;
+      border-radius: 40px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .separador {
+      height: 2px;
+      background: #E58C38;
+      margin: 18px 0 10px;
+      opacity: 0.3;
+    }
+
+    /* Responsive */
+    @media (max-width: 400px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .whatsapp-badge {
+        align-self: flex-start;
+      }
+      .marca-item {
+        flex: 0 0 76px;
+        padding: 8px 2px;
+      }
+      .marca-item img {
+        width: 40px;
+        height: 40px;
+      }
+      .logo h1 {
+        font-size: 24px;
+      }
+    }
+
+    /* Estilo para el texto "Ruffo" en el footer */
+    .footer-note .ruffo-brand {
+      color: #E58C38;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER con identidad Ruffo -->
+    <div class="header">
+      <div class="logo">
+        <h1>Ruffo</h1>
+        <span class="badge-smart">smartphones</span>
+      </div>
+      <a href="https://wa.me/584128705582?text=Hola%20Ruffo%20quiero%20info" target="_blank" class="whatsapp-badge">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        0412-8705582
+      </a>
+    </div>
+
+    <!-- Banner compra a crédito -->
+    <div class="credito-banner">
+      <p>📱 Compra a crédito <small>desde 20$</small></p>
+      <span class="sin-interes">SIN INTERESES</span>
+    </div>
+
+    <!-- MARCAS CON LOGOS -->
+    <div class="marcas">
+      <a href="#catalogo" class="marca-item" data-marca="tecno">
+        <img src="imagenes/Tecno.png" alt="TECNO" loading="lazy">
+        <span class="marca-nombre">TECNO</span>
+      </a>
+      <a href="#catalogo" class="marca-item" data-marca="infinix">
+        <img src="imagenes/infinix.png" alt="Infinix" loading="lazy">
+        <span class="marca-nombre">Infinix</span>
+      </a>
+      <a href="#catalogo" class="marca-item" data-marca="samsung">
+        <img src="imagenes/samsung.png" alt="SAMSUNG" loading="lazy">
+        <span class="marca-nombre">SAMSUNG</span>
+      </a>
+      <a href="#catalogo" class="marca-item" data-marca="honor">
+        <img src="imagenes/honor.png" alt="HONOR" loading="lazy">
+        <span class="marca-nombre">HONOR</span>
+      </a>
+    </div>
+
+    <!-- CATÁLOGOS PDF -->
+    <div class="catalogo-section" id="catalogo">
+      <div class="catalogo-titulo">
+        <h3>📄 Catálogos</h3>
+        <span>PDF</span>
+      </div>
+      <div class="pdf-grid">
+        <a href="#" class="pdf-card" data-pdf="tecno" onclick="verPDF('TECNO')">
+          <div class="pdf-icon">PDF</div>
+          <div class="pdf-info">
+            <h4>TECNO · Catálogo</h4>
+          </div>
+          <span class="flecha-pdf">›</span>
+        </a>
+        <a href="#" class="pdf-card" data-pdf="infinix" onclick="verPDF('INFINIX')">
+          <div class="pdf-icon">PDF</div>
+          <div class="pdf-info">
+            <h4>INFINIX · Catálogo</h4>
+          </div>
+          <span class="flecha-pdf">›</span>
+        </a>
+        <a href="#" class="pdf-card" data-pdf="samsung" onclick="verPDF('SAMSUNG')">
+          <div class="pdf-icon">PDF</div>
+          <div class="pdf-info">
+            <h4>SAMSUNG · Catálogo</h4>
+          </div>
+          <span class="flecha-pdf">›</span>
+        </a>
+        <a href="#" class="pdf-card" data-pdf="honor" onclick="verPDF('HONOR')">
+          <div class="pdf-icon">PDF</div>
+          <div class="pdf-info">
+            <h4>REDMI · Catálogo</h4>
+          </div>
+          <span class="flecha-pdf">›</span>
+        </a>
+      </div>
+      <div style="margin-top: 6px; font-size: 12px; color: #8B6B3E; background: #FFF8F0; padding: 6px 12px; border-radius: 40px; display: inline-block; border: 1px solid #E1E1E1;">
+        ⚡ Haz clic en cualquier PDF para verlo
+      </div>
+    </div>
+
+    <!-- UBICACIONES -->
+    <div class="ubicaciones">
+      <h3>📍 Nuestras tiendas</h3>
+      <!-- Tienda 1: Av. Las Ferias -->
+      <div class="tienda">
+        <div class="tienda-nombre">🟦 Av. Las Ferias <small>metro</small></div>
+        <div class="tienda-dir">Av. 100 Bolívar Sur, diagonal a la estación del metro</div>
+        <div class="tienda-horario">
+          <span>Lun-Sáb 8:30AM - 5:30PM</span>
+          <span>Dom 9:00AM - 2:00PM</span>
+        </div>
+        <div class="tienda-tel">📞 <a href="tel:+584124507170">0412-4507170</a></div>
+      </div>
+
+      <!-- Tienda 2: El Combate -->
+      <div class="tienda">
+        <div class="tienda-nombre">⚔️ El Combate <small>farmacia</small></div>
+        <div class="tienda-dir">Av. 109 Aranzazu, lado a la Farmacia "El Combate"</div>
+        <div class="tienda-horario">
+          <span>Lun-Sáb 8:30AM - 5:30PM</span>
+          <span>Dom 9:00AM - 2:00PM</span>
+        </div>
+        <div class="tienda-tel">📞 <a href="tel:+584121816347">0412-1816347</a></div>
+      </div>
+
+      <!-- Tienda 3: Gran Bazar Centro -->
+      <div class="tienda">
+        <div class="tienda-nombre">🏬 Gran Bazar Centro <small>PB</small></div>
+        <div class="tienda-dir">C.C. Gran Bazar Centro, Nivel PB, Locales ML-166 y ML-170</div>
+        <div class="tienda-horario">
+          <span>Lun-Sáb 8:30AM - 5:00PM</span>
+          <span>Dom cerrado</span>
+        </div>
+        <div class="tienda-tel">📞 <a href="tel:+584123068282">0412-3068282</a></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-note">
+      <span>📦 Delivery gratis · Hasta 12 cuotas · Inicial desde 20$</span><br>
+      <span style="display: inline-flex; gap: 4px; margin-top: 6px;">
+        <span class="badge-wa">💬 WhatsApp 0412-8705582</span>
+      </span>
+      <div style="margin-top: 10px; font-size: 11px; color: #999;">
+        <span class="ruffo-brand">Ruffo</span> · Smartphones
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      window.verPDF = function(marca) {
+        let nombreArchivo = '';
+        let mensaje = '';
+        if (marca === 'TECNO') {
+          nombreArchivo = 'CATALOGO TECNO RUFFO MUNDIAL (1).pdf';
+          mensaje = '📄 Abriendo catálogo TECNO';
+        } else if (marca === 'INFINIX') {
+          nombreArchivo = 'CATALOGO INFINIX RUFFO MUNDIAL.pdf';
+          mensaje = '📄 Abriendo catálogo INFINIX';
+        } else if (marca === 'SAMSUNG') {
+          nombreArchivo = 'CATALOGO SAMSUNG RUFFO.pdf';
+          mensaje = '📄 Abriendo catálogo SAMSUNG';
+        } else if (marca === 'REDMI') {
+          nombreArchivo = 'Redmi RUFFO MUNDIAL.pdf';
+          mensaje = '📄 Abriendo catálogo HONOR';;
+        } else {
+          alert('Catálogo en preparación.');
+          return;
+        }
+
+        const confirmar = confirm(`${mensaje}\n¿Deseas visualizar el PDF "${nombreArchivo}"?\n(Simulación: en producción se abriría el archivo)`);
+        if (confirmar) {
+          window.open(nombreArchivo, '_blank');
+          setTimeout(() => {
+            alert('Si el PDF no se abre, asegúrate de que el archivo esté en la misma carpeta que el HTML.');
+          }, 400);
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
